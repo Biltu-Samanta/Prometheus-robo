@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>About Us | Prometheus Arm Robot</title>
+    <meta name="description" content="Meet the team behind the Prometheus Arm Robot project.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;700&family=Space+Grotesk:wght@300;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#ffd600", "on-primary-container": "#705d00", "primary": "#fff5dc", "on-surface": "#e5e2e1", "on-surface-variant": "#d0c6ab", "tertiary-fixed": "#62ff96", "tertiary-fixed-dim": "#00e475", "surface": "#131313", "surface-container-high": "#2a2a2a", "on-background": "#e5e2e1", "background": "#131313" }, "fontFamily": { "headline": ["Space Grotesk"], "body": ["Inter"] } } } }
+    </script>
+    <style>
+        body {
+            background-color: #131313;
+            background-image: linear-gradient(45deg, rgba(255, 214, 0, 0.03) 25%, transparent 25%, transparent 50%, rgba(255, 214, 0, 0.03) 50%, rgba(255, 214, 0, 0.03) 75%, transparent 75%, transparent);
+            background-size: 60px 60px;
+        }
+
+        .glass-panel {
+            background: rgba(42, 42, 42, 0.55);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 214, 0, 0.1);
+        }
+
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .share-tech {
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .anim {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        .d1 {
+            animation-delay: 0.1s;
+            opacity: 0;
+        }
+
+        .d2 {
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .d3 {
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body class="text-on-background min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+    <header
+        class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-md shadow-[0_0_15px_rgba(255,214,0,0.15)] flex justify-between items-center px-6 py-4">
+        <a href="INDEX.HTML"
+            class="text-xl font-black tracking-tighter text-yellow-400 italic orbitron hover:text-yellow-300 transition-colors">⚙
+            PROMETHEUS&nbsp;PRESENT</a>
+        <div class="hidden md:flex gap-8">
+            <a class="font-['Share_Tech_Mono'] text-neutral-400 text-sm tracking-widest hover:text-yellow-300 transition-colors"
+                href="about-project.html">ABOUT PROJECT</a>
+            <a class="font-['Share_Tech_Mono'] text-yellow-400 text-sm tracking-widest border-b border-yellow-400"
+                href="about-us.html">ABOUT US</a>
+            <a class="text-neutral-500 px-4 py-3 share-tech hover:bg-neutral-800/50 hover:text-yellow-200 flex items-center gap-3"
+                href="index.html"><span class="material-symbols-outlined">description</span> Documentation</a>
+            <a class="font-['Share_Tech_Mono'] text-neutral-400 text-sm tracking-widest hover:text-yellow-300 transition-colors"
+                href="help.html">HELP</a>
+        </div>
+        <button id="menu-toggle"
+            class="text-yellow-400 active:scale-95 material-symbols-outlined md:hidden">menu</button>
+    </header>
+    <div id="sidebar-overlay"
+        class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-500"
+        onclick="closeSidebar()"></div>
+    <aside id="sidebar"
+        class="fixed inset-y-0 left-0 w-80 z-[60] border-r border-yellow-400/20 bg-neutral-900/90 backdrop-blur-xl -translate-x-full transition-transform duration-500 flex flex-col h-full p-6">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <div class="text-lg font-bold text-yellow-400 orbitron">System Menu</div>
+                <div class="text-xs text-neutral-500 share-tech">Prometheus v1.0.4</div>
+            </div>
+            <button class="text-yellow-400 material-symbols-outlined" onclick="closeSidebar()">close</button>
+        </div>
+        <nav class="flex flex-col gap-2">
+            <a class="text-neutral-500 px-4 py-3 share-tech hover:bg-neutral-800/50 hover:text-yellow-200 flex items-center gap-3"
+                href="about-project.html"><span class="material-symbols-outlined">info</span> About Project</a>
+            <a class="bg-yellow-400/10 text-yellow-400 border-l-4 border-yellow-400 px-4 py-3 share-tech flex items-center gap-3"
+                href="about-us.html"><span class="material-symbols-outlined">groups</span> About Us</a>
+            <a class="text-neutral-500 px-4 py-3 share-tech hover:bg-neutral-800/50 hover:text-yellow-200 flex items-center gap-3"
+                href="index.html"><span class="material-symbols-outlined">description</span> Documentation</a>
+            <a class="text-neutral-500 px-4 py-3 share-tech hover:bg-neutral-800/50 hover:text-yellow-200 flex items-center gap-3"
+                href="help.html"><span class="material-symbols-outlined">help</span> Help</a>
+        </nav>
+        <div class="mt-auto pt-6 border-t border-yellow-400/10"><a href="INDEX.HTML"
+                class="text-yellow-400/60 share-tech text-xs tracking-widest hover:text-yellow-400 transition-colors flex items-center gap-2"><span
+                    class="material-symbols-outlined text-sm">home</span> BACK TO CONTROL</a></div>
+    </aside>
+
+    <main class="pt-24 pb-20 px-6 max-w-7xl mx-auto space-y-10">
+        <section
+            class="relative overflow-hidden p-8 lg:p-12 glass-panel rounded-xl border-l-4 border-l-primary-container anim">
+            <div class="relative z-10 space-y-4">
+                <div
+                    class="flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/30 w-fit">
+                    <span class="material-symbols-outlined text-primary-container text-sm">groups</span>
+                    <span
+                        class="text-[10px] font-bold tracking-[0.2em] text-primary-container share-tech">TEAM_INFO</span>
+                </div>
+                <h1
+                    class="text-4xl md:text-6xl font-black orbitron tracking-tight bg-gradient-to-r from-primary-container to-white bg-clip-text text-transparent">
+                    ABOUT US</h1>
+                <p class="text-sm share-tech tracking-widest text-on-surface-variant max-w-3xl">MEET THE ENGINEERS AND
+                    INNOVATORS BEHIND THE PROMETHEUS ARM ROBOT PROJECT.</p>
+            </div>
+        </section>
+
+        <section class="glass-panel p-8 rounded-xl border-t-2 border-t-primary-container anim d1">
+            <div class="flex items-center gap-3 mb-6"><span
+                    class="material-symbols-outlined text-primary-container text-2xl">psychology</span>
+                <h2 class="orbitron font-bold text-xl text-primary tracking-widest">OUR PHILOSOPHY</h2>
+            </div>
+            <p class="text-neutral-400 leading-relaxed text-sm max-w-4xl">We believe robotics should be accessible to
+                everyone. The Prometheus project was born to demystify robotic arm control through modern web
+                technologies. By combining low-cost hardware with an intuitive browser-based interface, we aim to
+                inspire the next generation of roboticists and makers.</p>
+        </section>
+
+        <section class="anim d2">
+            <div class="flex items-center gap-3 mb-8"><span
+                    class="material-symbols-outlined text-tertiary-fixed text-2xl">engineering</span>
+                <h2 class="orbitron font-bold text-xl text-primary tracking-widest">THE TEAM</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div
+                    class="glass-panel p-6 rounded-xl border-t-2 border-t-primary-container hover:border-t-tertiary-fixed transition-colors duration-500 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-14 h-14 rounded-full bg-primary-container/20 border-2 border-primary-container/40 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary-container text-2xl">person</span></div>
+                        <div>
+                            <h3 class="orbitron font-bold text-primary text-sm">BILTU SAMANTA</h3><span
+                                class="share-tech text-[10px] text-primary-container tracking-widest">HARDWARE +
+                                SOFTWARE</span>
+                        </div>
+                    </div>
+                    <p class="text-neutral-500 text-xs leading-relaxed">Handles both hardware assembly and software
+                        development, bridging the mechanical and digital aspects of the Prometheus system.</p>
+                </div>
+                <div
+                    class="glass-panel p-6 rounded-xl border-t-2 border-t-primary-container hover:border-t-tertiary-fixed transition-colors duration-500 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-14 h-14 rounded-full bg-primary-container/20 border-2 border-primary-container/40 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary-container text-2xl">person</span></div>
+                        <div>
+                            <h3 class="orbitron font-bold text-primary text-sm">RENESAAN DAS</h3><span
+                                class="share-tech text-[10px] text-primary-container tracking-widest">HARDWARE +
+                                UI</span>
+                        </div>
+                    </div>
+                    <p class="text-neutral-500 text-xs leading-relaxed">Responsible for hardware design and crafting the
+                        user interface, ensuring seamless interaction between physical components and the web control
+                        panel.</p>
+                </div>
+                <div
+                    class="glass-panel p-6 rounded-xl border-t-2 border-t-primary-container hover:border-t-tertiary-fixed transition-colors duration-500 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-14 h-14 rounded-full bg-primary-container/20 border-2 border-primary-container/40 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary-container text-2xl">person</span></div>
+                        <div>
+                            <h3 class="orbitron font-bold text-primary text-sm">PRATYASHA DAS</h3><span
+                                class="share-tech text-[10px] text-primary-container tracking-widest">SOFTWARE</span>
+                        </div>
+                    </div>
+                    <p class="text-neutral-500 text-xs leading-relaxed">Develops the ESP32 firmware, WebSocket
+                        communication layer, and real-time servo control logic powering the Prometheus system.</p>
+                </div>
+                <div
+                    class="glass-panel p-6 rounded-xl border-t-2 border-t-primary-container hover:border-t-tertiary-fixed transition-colors duration-500 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-14 h-14 rounded-full bg-primary-container/20 border-2 border-primary-container/40 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary-container text-2xl">person</span></div>
+                        <div>
+                            <h3 class="orbitron font-bold text-primary text-sm">ARPAN ADHIKARI</h3><span
+                                class="share-tech text-[10px] text-primary-container tracking-widest">ALGORITHM</span>
+                        </div>
+                    </div>
+                    <p class="text-neutral-500 text-xs leading-relaxed">Designs and implements the motion algorithms,
+                        inverse kinematics calculations, and path-planning logic for precise arm movements.</p>
+                </div>
+                <div
+                    class="glass-panel p-6 rounded-xl border-t-2 border-t-primary-container hover:border-t-tertiary-fixed transition-colors duration-500 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-14 h-14 rounded-full bg-primary-container/20 border-2 border-primary-container/40 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary-container text-2xl">person</span></div>
+                        <div>
+                            <h3 class="orbitron font-bold text-primary text-sm">ARITH SARKAR</h3><span
+                                class="share-tech text-[10px] text-primary-container tracking-widest">INTEGRATION
+                                LEAD</span>
+                        </div>
+                    </div>
+                    <p class="text-neutral-500 text-xs leading-relaxed">Leads system integration, testing, and
+                        calibration — ensuring flawless hardware-software interoperability across all subsystems.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-panel p-8 rounded-xl border-t-2 border-t-tertiary-fixed anim d3">
+            <div class="flex items-center gap-3 mb-6"><span
+                    class="material-symbols-outlined text-tertiary-fixed text-2xl">code</span>
+                <h2 class="orbitron font-bold text-xl text-primary tracking-widest">FIND US ON GITHUB</h2>
+            </div>
+            <p class="text-neutral-400 text-sm mb-6">Check out the source code, contribute, or follow the project on
+                GitHub.</p>
+            <div class="flex flex-wrap gap-4">
+                <a href="https://github.com/Biltu-Samanta/Arm-robo.git" target="_blank" rel="noopener noreferrer"
+                    class="flex items-center gap-2 px-5 py-3 rounded-lg bg-neutral-900/60 border border-yellow-400/20 hover:border-yellow-400/50 hover:bg-yellow-400/5 transition-colors share-tech text-sm text-primary-container"><span
+                        class="material-symbols-outlined text-sm">code</span>github.com/Biltu-Samanta</a>
+            </div>
+        </section>
+
+        
+    </main>
+
+    <footer class="bg-neutral-950 w-full py-8 border-t border-yellow-400/10 flex flex-col items-center gap-4 px-8">
+        <div class="text-yellow-400 opacity-50 text-xl font-black italic orbitron">PROMETHEUS</div>
+        <div
+            class="share-tech text-[10px] md:text-xs uppercase tracking-[0.25em] text-neutral-600 text-center leading-loose">
+            PROMETHEUS ARM ROBOT · ESP32 · 6-DOF · WIFI CONTROLLED</div>
+        <p class="share-tech text-[10px] text-yellow-400/40 mt-4">© 2026 PROMETHEUS INDUSTRIAL KINETICS.</p>
+    </footer>
+
+    <script>
+        const sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay'), menuToggle = document.getElementById('menu-toggle');
+        function openSidebar() { sidebar.classList.remove('-translate-x-full'); sidebar.classList.add('translate-x-0'); overlay.classList.remove('opacity-0', 'pointer-events-none'); overlay.classList.add('opacity-100', 'pointer-events-auto'); }
+        function closeSidebar() { sidebar.classList.add('-translate-x-full'); sidebar.classList.remove('translate-x-0'); overlay.classList.add('opacity-0', 'pointer-events-none'); overlay.classList.remove('opacity-100', 'pointer-events-auto'); }
+        menuToggle.addEventListener('click', () => { sidebar.classList.contains('-translate-x-full') ? openSidebar() : closeSidebar(); });
+    </script>
+</body>
+
+</html>

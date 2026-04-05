@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Documentation | Prometheus Arm Robot</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;700&family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary": "#3a3000",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-fixed-dim": "#e9c400",
+                        "on-surface": "#e5e2e1",
+                        "primary-fixed": "#ffe170",
+                        "on-primary-fixed": "#221b00",
+                        "tertiary-container": "#34f885",
+                        "surface-variant": "#353534",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#131313",
+                        "outline": "#999077",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#261a00",
+                        "error": "#ffb4ab",
+                        "tertiary": "#dbffde",
+                        "on-tertiary-fixed": "#00210b",
+                        "primary-container": "#ffd600",
+                        "on-tertiary-container": "#006e35",
+                        "surface-bright": "#3a3939",
+                        "on-secondary-container": "#6a4e00",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "inverse-on-surface": "#313030",
+                        "secondary": "#ffdf9e",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "on-secondary": "#3f2e00",
+                        "on-background": "#e5e2e1",
+                        "primary": "#fff5dc",
+                        "outline-variant": "#4d4632",
+                        "on-tertiary-fixed-variant": "#005226",
+                        "on-surface-variant": "#d0c6ab",
+                        "secondary-fixed-dim": "#fabd00",
+                        "on-tertiary": "#003918",
+                        "surface-dim": "#131313",
+                        "surface-container": "#201f1f",
+                        "secondary-fixed": "#ffdf9e",
+                        "background": "#131313",
+                        "inverse-primary": "#705d00",
+                        "secondary-container": "#fabd00",
+                        "surface-tint": "#e9c400",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#62ff96",
+                        "tertiary-fixed-dim": "#00e475",
+                        "on-primary-container": "#705d00",
+                        "on-primary-fixed-variant": "#544600"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"], "body": ["Inter"], "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #131313;
+            background-image: linear-gradient(45deg, rgba(255,214,0,0.03) 25%, transparent 25%, transparent 50%, rgba(255,214,0,0.03) 50%, rgba(255,214,0,0.03) 75%, transparent 75%, transparent);
+            background-size: 60px 60px;
+        }
+        .glass-panel {
+            background: rgba(42,42,42,0.55);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,214,0,0.1);
+        }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        .share-tech { font-family: 'Share Tech Mono', monospace; }
+
+        /* Table styles */
+        .doc-table { width: 100%; border-collapse: collapse; }
+        .doc-table th {
+            background: rgba(255,214,0,0.12);
+            color: #ffd600;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,214,0,0.2);
+        }
+        .doc-table td {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: #d0c6ab;
+            padding: 9px 14px;
+            border-bottom: 1px solid rgba(255,214,0,0.06);
+        }
+        .doc-table tr:last-child td { border-bottom: none; }
+        .doc-table tr:hover td { background: rgba(255,214,0,0.04); }
+
+        /* Section anchor scroll offset */
+        [id] { scroll-margin-top: 90px; }
+
+        /* TOC active */
+        .toc-link.active {
+            color: #ffd600;
+            border-left-color: #ffd600;
+            background: rgba(255,214,0,0.06);
+        }
+
+        /* Sidebar open */
+        #sidebar.open { transform: translateX(0); }
+
+        /* Step circle */
+        .step-num {
+            width: 28px; height: 28px; min-width: 28px;
+            border-radius: 50%;
+            background: rgba(255,214,0,0.15);
+            border: 1px solid rgba(255,214,0,0.4);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px; font-weight: 700;
+            color: #ffd600;
+        }
+
+        /* Inline code */
+        .inline-code {
+            background: rgba(255,214,0,0.1);
+            border: 1px solid rgba(255,214,0,0.2);
+            color: #ffd600;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 3px;
+        }
+
+        /* Warn box */
+        .warn-box {
+            background: rgba(255,180,171,0.07);
+            border-left: 3px solid #ffb4ab;
+            border-radius: 4px;
+            padding: 12px 16px;
+        }
+
+        /* Info box */
+        .info-box {
+            background: rgba(98,255,150,0.07);
+            border-left: 3px solid #62ff96;
+            border-radius: 4px;
+            padding: 12px 16px;
+        }
+    </style>
+</head>
+
+<body class="text-on-background selection:bg-primary-container selection:text-on-primary-container">
+
+    <!-- ===== TopAppBar ===== -->
+    <header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-md shadow-[0_0_15px_rgba(255,214,0,0.15)] flex justify-between items-center px-6 py-4">
+        <div class="flex items-center gap-3">
+            <span class="text-xl font-black tracking-tighter text-yellow-400 italic orbitron">⚙ PROMETHEUS&nbsp; PRESENT</span>
+        </div>
+        <div class="hidden md:flex gap-8">
+            <a class="font-['Share_Tech_Mono'] text-neutral-400 text-sm tracking-widest hover:text-yellow-300 transition-colors duration-300" href="about-project.html">ABOUT PROJECT</a>
+            <a class="font-['Share_Tech_Mono'] text-neutral-400 text-sm tracking-widest hover:text-yellow-300 transition-colors duration-300" href="about-us.html">ABOUT US</a>
+            <a class="font-['Share_Tech_Mono'] text-yellow-400 text-sm tracking-widest hover:text-yellow-300 transition-colors duration-300" href="documentation.html">DOCUMENTATION</a>
+            <a class="font-['Share_Tech_Mono'] text-neutral-400 text-sm tracking-widest hover:text-yellow-300 transition-colors duration-300" href="help.html">HELP</a>
+        </div>
+        <button id="menu-toggle" class="text-yellow-400 active:scale-95 duration-100 material-symbols-outlined">menu</button>
+    </header>
+
+    <!-- ===== Sidebar Overlay ===== -->
+    <div id="sidebar-overlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-500" onclick="closeSidebar()"></div>
+    <aside id="sidebar" class="fixed inset-y-0 left-0 w-80 z-[60] border-r border-yellow-400/20 bg-neutral-900/90 backdrop-blur-xl -translate-x-full transition-transform duration-500 flex flex-col h-full p-6">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <div class="text-lg font-bold text-yellow-400 orbitron">System Menu</div>
+                <div class="text-xs text-neutral-500 font-['Share_Tech_Mono']">Prometheus v1.0.4</div>
+            </div>
+            <button class="text-yellow-400 hover:text-yellow-300 active:scale-95 duration-100 material-symbols-outlined" onclick="closeSidebar()">close</button>
+        </div>
+        <nav class="flex flex-col gap-2">
+            <a class="text-neutral-500 px-4 py-3 font-['Share_Tech_Mono'] hover:bg-neutral-800/50 hover:text-yellow-200 flex items-center gap-3 transition-colors duration-200" href="about-project.html">
+                <span class="material-symbols-outlined">info</span> About Project
+            </a>
+            <a class="text-neutral-500 px-4 py-3 font-['Share_Tech_Mono'] hover:bg-neutral-800/50 hover:text-yellow-200 flex items-center gap-3 transition-colors duration-200" href="about-us.html">
+                <span class="material-symbols-outlined">groups</span> About Us
+            </a>
+            <a class="bg-yellow-400/10 text-yellow-400 border-l-4 border-yellow-400 px-4 py-3 font-['Share_Tech_Mono'] flex items-center gap-3 transition-colors duration-200" href="index.html">
+                <span class="material-symbols-outlined">description</span> Documentation
+            </a>
+            <a class="text-neutral-500 px-4 py-3 font-['Share_Tech_Mono'] hover:bg-neutral-800/50 hover:text-yellow-200 flex items-center gap-3 transition-colors duration-200" href="help.html">
+                <span class="material-symbols-outlined">help</span> Help
+            </a>
+        </nav>
+        <div class="mt-auto pt-6 border-t border-yellow-400/10">
+            <a href="INDEX.HTML" class="text-yellow-400/60 font-['Share_Tech_Mono'] text-xs tracking-widest hover:text-yellow-400 transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">home</span> BACK TO CONTROL
+            </a>
+        </div>
+    </aside>
+
+    <!-- ===== Main Layout ===== -->
+    <div class="pt-24 pb-20 max-w-7xl mx-auto px-6 flex gap-8">
+
+        <!-- ===== Sticky TOC Sidebar ===== -->
+        <aside class="hidden lg:block w-64 shrink-0">
+            <div class="sticky top-28 glass-panel rounded-xl p-5 overflow-y-auto max-h-[calc(100vh-8rem)]">
+                <div class="share-tech text-[10px] font-bold text-primary-container tracking-[0.2em] mb-4">TABLE OF CONTENTS</div>
+                <nav class="flex flex-col gap-1" id="toc">
+                    <a href="#introduction"     class="toc-link share-tech text-[11px] text-neutral-400 px-3 py-1.5 border-l-2 border-transparent hover:border-yellow-400/50 hover:text-yellow-300 transition-all duration-200">01 · Introduction</a>
+                    <a href="#components"        class="toc-link share-tech text-[11px] text-neutral-400 px-3 py-1.5 border-l-2 border-transparent hover:border-yellow-400/50 hover:text-yellow-300 transition-all duration-200">02 · Components</a>
+                    <a href="#how-it-works"      class="toc-link share-tech text-[11px] text-neutral-400 px-3 py-1.5 border-l-2 border-transparent hover:border-yellow-400/50 hover:text-yellow-300 transition-all duration-200">03 · How It Works</a>
+                    <a href="#circuit"           class="toc-link share-tech text-[11px] text-neutral-400 px-3 py-1.5 border-l-2 border-transparent hover:border-yellow-400/50 hover:text-yellow-300 transition-all duration-200">04 · Circuit & Wiring</a>
+                    <a href="#software"          class="toc-link share-tech text-[11px] text-neutral-400 px-3 py-1.5 border-l-2 border-transparent hover:border-yellow-400/50 hover:text-yellow-300 transition-all duration-200">05 · Software</a>
+                    <a href="#control-panel"     class="toc-link share-tech text-[11px] text-neutral-400 px-3 py-1.5 border-l-2 border-transparent hover:border-yellow-400/50 hover:text-yellow-300 transition-all duration-200">06 · Control Panel</a>
+                    <a href="#ngrok"             class="toc-link share-tech text-[11px] text-neutral-400 px-3 py-1.5 border-l-2 border-transparent hover:border-yellow-400/50 hover:text-yellow-300 transition-all duration-200">07 · Worldwide Access</a>
+                    <a href="#power"             class="toc-link share-tech text-[11px] text-neutral-400 px-3 py-1.5 border-l-2 border-transparent hover:border-yellow-400/50 hover:text-yellow-300 transition-all duration-200">08 · Power Supply</a>
+                    <a href="#team"              class="toc-link share-tech text-[11px] text-neutral-400 px-3 py-1.5 border-l-2 border-transparent hover:border-yellow-400/50 hover:text-yellow-300 transition-all duration-200">09 · Team</a>
+                    <a href="#future"            class="toc-link share-tech text-[11px] text-neutral-400 px-3 py-1.5 border-l-2 border-transparent hover:border-yellow-400/50 hover:text-yellow-300 transition-all duration-200">10 · Future Plans</a>
+                    <a href="#troubleshooting"   class="toc-link share-tech text-[11px] text-neutral-400 px-3 py-1.5 border-l-2 border-transparent hover:border-yellow-400/50 hover:text-yellow-300 transition-all duration-200">11 · Troubleshooting</a>
+                    <a href="#glossary"          class="toc-link share-tech text-[11px] text-neutral-400 px-3 py-1.5 border-l-2 border-transparent hover:border-yellow-400/50 hover:text-yellow-300 transition-all duration-200">12 · Glossary</a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- ===== Content ===== -->
+        <main class="flex-1 min-w-0 space-y-12">
+
+            <!-- Hero -->
+            <section class="relative overflow-hidden p-8 lg:p-12 glass-panel rounded-xl border-l-4 border-l-primary-container">
+                <div class="relative z-10 space-y-4">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-fixed/10 border border-tertiary-fixed/30">
+                            <span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse"></span>
+                            <span class="text-[10px] font-bold tracking-[0.2em] text-tertiary-fixed-dim share-tech">DOCUMENTATION · OFFICIAL</span>
+                        </div>
+                        <span class="share-tech text-[10px] text-neutral-500">REV: 1.0.4 · TECH FEST 2025</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-black orbitron tracking-tight bg-gradient-to-r from-primary-container to-white bg-clip-text text-transparent">DOCUMENTATION</h1>
+                    <p class="text-sm md:text-base share-tech tracking-widest text-on-surface-variant max-w-2xl">
+                        Complete technical reference for the Prometheus Arm Robot · 6-DOF · ESP32 · WiFi Controlled
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <span class="share-tech text-[10px] px-3 py-1 rounded bg-yellow-400/10 border border-yellow-400/20 text-yellow-400">ESP32 DEVKIT</span>
+                        <span class="share-tech text-[10px] px-3 py-1 rounded bg-yellow-400/10 border border-yellow-400/20 text-yellow-400">MG995 × 3</span>
+                        <span class="share-tech text-[10px] px-3 py-1 rounded bg-yellow-400/10 border border-yellow-400/20 text-yellow-400">MG90S × 3</span>
+                        <span class="share-tech text-[10px] px-3 py-1 rounded bg-yellow-400/10 border border-yellow-400/20 text-yellow-400">UNDER ₹2000</span>
+                        <span class="share-tech text-[10px] px-3 py-1 rounded bg-yellow-400/10 border border-yellow-400/20 text-yellow-400">6-DOF</span>
+                    </div>
+                </div>
+                <div class="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none flex items-center justify-end pr-8">
+                    <span class="orbitron text-[120px] font-black text-yellow-400 leading-none select-none">6DOF</span>
+                </div>
+            </section>
+
+            <!-- ===== 01 Introduction ===== -->
+            <section id="introduction" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="share-tech text-[10px] text-primary-container tracking-[0.3em] font-bold">SECTION 01</span>
+                    <div class="flex-1 h-px bg-yellow-400/20"></div>
+                </div>
+                <div class="glass-panel rounded-xl p-8 border-l-4 border-l-primary-container space-y-6">
+                    <h2 class="orbitron font-bold text-2xl text-primary tracking-widest flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">info</span>
+                        INTRODUCTION
+                    </h2>
+                    <p class="share-tech text-sm text-on-surface-variant leading-relaxed">
+                        Welcome to the official documentation of the Prometheus Arm Robot. This document explains everything about the project — what it is, how it works, why we built it, and how every single part fits together. Written in the simplest language possible so that anyone — whether they know electronics or not — can understand the complete project.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="glass-panel rounded-xl p-5 border border-tertiary-fixed/30 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-tertiary-fixed text-lg">precision_manufacturing</span>
+                                <span class="orbitron font-bold text-sm text-primary tracking-widest">WHAT IS IT?</span>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">
+                                A 6-joint robotic arm — like a human shoulder, elbow and wrist — where each joint is driven by a servo motor. Control is wireless: open any browser, go to a link, and move the arm from anywhere in the world.
+                            </p>
+                        </div>
+                        <div class="glass-panel rounded-xl p-5 border border-primary-container/40 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary-container text-lg">lightbulb</span>
+                                <span class="orbitron font-bold text-sm text-primary tracking-widest">WHY BUILD IT?</span>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">
+                                Industrial robot arms cost lakhs and need special software. Cheap hobbyist arms only reach 10 metres over Bluetooth. We needed something affordable, simple, and globally reachable. So we built it for under ₹2000.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="share-tech text-[10px] text-primary-container tracking-[0.2em] mb-3 font-bold">CAPABILITIES</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-primary-container shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Base rotation — 0° to 180°</span></div>
+                            <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-primary-container shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Shoulder raise/lower</span></div>
+                            <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-primary-container shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Elbow flex forward/backward</span></div>
+                            <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-primary-container shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Wrist roll left/right</span></div>
+                            <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-primary-container shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Wrist pitch up/down</span></div>
+                            <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-primary-container shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Gripper open/close for pick & place</span></div>
+                            <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Browser control from anywhere worldwide</span></div>
+                            <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Adjustable speed — slow for precision, fast for repositioning</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 02 Components ===== -->
+            <section id="components" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="share-tech text-[10px] text-primary-container tracking-[0.3em] font-bold">SECTION 02</span>
+                    <div class="flex-1 h-px bg-yellow-400/20"></div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden">
+                    <div class="bg-surface-container-highest px-6 py-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">memory</span>
+                        <span class="orbitron font-bold text-lg text-primary tracking-widest">COMPONENTS USED</span>
+                    </div>
+
+                    <div class="p-8 space-y-8">
+
+                        <!-- ESP32 -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">2.1</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">ESP32 DEVELOPMENT MODULE — THE BRAIN</h3>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">
+                                A tiny chip — smaller than a matchbox — that acts as the brain of the entire project. Made by Espressif, it is a mini computer that can run programs, connect to WiFi, and control other devices. It connects to WiFi, runs a small WebServer you can open in any browser, receives slider commands, and converts them into electrical signals that move the servo motors.
+                            </p>
+                            <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                                <table class="doc-table">
+                                    <thead><tr><th>Specification</th><th>Value</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Processor Speed</td><td>240 MHz dual-core</td></tr>
+                                        <tr><td>Built-in WiFi</td><td>Yes — 2.4 GHz</td></tr>
+                                        <tr><td>Operating Voltage</td><td>3.3V logic</td></tr>
+                                        <tr><td>GPIO Pins</td><td>30+ general purpose pins</td></tr>
+                                        <tr><td>Flash Memory</td><td>4MB — stores program and webpage</td></tr>
+                                        <tr><td>Price</td><td>Approximately ₹350</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-yellow-400/10"></div>
+
+                        <!-- MG995 -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">2.2</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">MG995 SERVO — THE HEAVY LIFTER</h3>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">
+                                A servo motor rotates to a specific angle and holds that position — unlike a normal motor that just spins continuously. The MG995 is the bigger, stronger servo used for Base, Shoulder, and Elbow joints — the three that carry the most weight. MG = Metal Gear, meaning the gears inside are made of metal for strength and longevity.
+                            </p>
+                            <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                                <table class="doc-table">
+                                    <thead><tr><th>Specification</th><th>Value</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Rotation Range</td><td>0 to 180 degrees only (NOT 360)</td></tr>
+                                        <tr><td>Torque (Strength)</td><td>13 kg/cm — can lift 13kg at 1cm distance</td></tr>
+                                        <tr><td>Operating Voltage</td><td>4.8V to 6V</td></tr>
+                                        <tr><td>Current at idle</td><td>350mA per servo</td></tr>
+                                        <tr><td>Current at peak load</td><td>Up to 2.5A per servo</td></tr>
+                                        <tr><td>Price</td><td>Approximately ₹150–200 each</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-yellow-400/10"></div>
+
+                        <!-- MG90S -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">2.3</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">MG90S SERVO — THE LIGHTWEIGHT MOVER</h3>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">
+                                Smaller and lighter — used for Wrist Roll, Wrist Pitch, and Gripper joints. These joints don't carry as much weight; they need precision and speed. The MG90S is perfect for this role.
+                            </p>
+                            <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                                <table class="doc-table">
+                                    <thead><tr><th>Specification</th><th>Value</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Rotation Range</td><td>0 to 180 degrees</td></tr>
+                                        <tr><td>Torque (Strength)</td><td>2.2 kg/cm</td></tr>
+                                        <tr><td>Operating Voltage</td><td>4.8V to 6V</td></tr>
+                                        <tr><td>Current at idle</td><td>150mA per servo</td></tr>
+                                        <tr><td>Current at peak load</td><td>Up to 700mA per servo</td></tr>
+                                        <tr><td>Price</td><td>Approximately ₹80–100 each</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-yellow-400/10"></div>
+
+                        <!-- Power Supply -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">2.4</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">5V 10A POWER SUPPLY — THE ENERGY SOURCE</h3>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">
+                                Provides electricity to all 6 servo motors. The ESP32 can only supply ~12mA per pin; servo motors need up to 2000mA each under load. Connecting servos directly to the ESP32 would permanently damage it. This supply provides 5V at up to 10A — enough headroom for all 6 servos moving simultaneously.
+                            </p>
+                            <div class="warn-box">
+                                <div class="flex items-start gap-2">
+                                    <span class="material-symbols-outlined text-error text-lg mt-0.5">warning</span>
+                                    <p class="share-tech text-[11px] text-error leading-loose">Never power servos from the ESP32 pins. The ESP32 will be permanently damaged. Always use a dedicated 5V power supply for servo power.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-yellow-400/10"></div>
+
+                        <!-- Wire Colors -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">2.5</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">SERVO WIRE COLORS EXPLAINED</h3>
+                            </div>
+                            <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                                <table class="doc-table">
+                                    <thead><tr><th>Wire Color</th><th>Connection</th><th>Purpose</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Brown or Black</td><td>GND (Negative)</td><td>Completes the electrical circuit — ground reference</td></tr>
+                                        <tr><td>Red</td><td>5V Power Supply</td><td>Provides electrical power to run the servo motor</td></tr>
+                                        <tr><td>Orange or Yellow</td><td>ESP32 GPIO Pin</td><td>Signal wire — tells servo which angle to go to</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 03 How It Works ===== -->
+            <section id="how-it-works" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="share-tech text-[10px] text-primary-container tracking-[0.3em] font-bold">SECTION 03</span>
+                    <div class="flex-1 h-px bg-yellow-400/20"></div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden">
+                    <div class="bg-surface-container-highest px-6 py-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">settings_suggest</span>
+                        <span class="orbitron font-bold text-lg text-primary tracking-widest">HOW THE SYSTEM WORKS</span>
+                    </div>
+                    <div class="p-8 space-y-8">
+
+                        <!-- Command Journey -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">3.1</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">THE COMPLETE JOURNEY OF A SINGLE COMMAND</h3>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-start gap-3"><div class="step-num">01</div><p class="share-tech text-[11px] text-on-surface-variant leading-loose pt-1">Open the control panel in your browser on phone or computer.</p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">02</div><p class="share-tech text-[11px] text-on-surface-variant leading-loose pt-1">Move the ELBOW slider to 120°. Your browser immediately sends: <span class="inline-code">/servo?s=3&a=120</span></p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">03</div><p class="share-tech text-[11px] text-on-surface-variant leading-loose pt-1">This message travels through WiFi to the ESP32 — or through the ngrok tunnel if you're in another city.</p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">04</div><p class="share-tech text-[11px] text-on-surface-variant leading-loose pt-1">ESP32 reads the message: servo 3 needs to go to 120 degrees.</p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">05</div><p class="share-tech text-[11px] text-on-surface-variant leading-loose pt-1">Smooth movement code runs — servo moves step by step, not jumping directly to 120°.</p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">06</div><p class="share-tech text-[11px] text-on-surface-variant leading-loose pt-1">Each step sends a PWM signal through GPIO 14. The servo motor physically rotates to 120°.</p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">07</div><p class="share-tech text-[11px] text-on-surface-variant leading-loose pt-1">ESP32 sends back an <span class="inline-code">OK</span> response confirming the command was received.</p></div>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-yellow-400/10"></div>
+
+                        <!-- PWM -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">3.2</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">WHAT IS PWM?</h3>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">
+                                PWM stands for Pulse Width Modulation. The ESP32 sends a signal to the servo that turns on and off 50 times per second. Each time it turns on, it stays on for a very short time before turning off. That short on-time is called the pulse width. The servo measures how long each pulse is and converts it into an angle.
+                            </p>
+                            <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                                <table class="doc-table">
+                                    <thead><tr><th>Pulse Width</th><th>Servo Angle</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>500 µs (0.5ms)</td><td>0° — extreme left</td></tr>
+                                        <tr><td>1500 µs (1.5ms)</td><td>90° — center position</td></tr>
+                                        <tr><td>2400 µs (2.4ms)</td><td>180° — extreme right</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-yellow-400/10"></div>
+
+                        <!-- WebServer -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">3.3</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">WHAT IS A WEBSERVER?</h3>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">
+                                Normally your browser contacts servers somewhere in the world — Google's, Amazon's. In this project, the ESP32 itself is the server. The ESP32 has the entire control panel stored in its flash memory and sends it directly to your browser when you connect. It listens on Port 80 — the standard port for websites.
+                            </p>
+                            <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                                <table class="doc-table">
+                                    <thead><tr><th>URL Request</th><th>ESP32 Response</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><span class="inline-code">http://192.168.x.x/</span></td><td>Sends the full HTML control panel webpage</td></tr>
+                                        <tr><td><span class="inline-code">http://192.168.x.x/servo?s=1&a=90</span></td><td>Moves servo 1 to 90°, replies OK</td></tr>
+                                        <tr><td><span class="inline-code">http://192.168.x.x/speed?v=10</span></td><td>Sets movement speed to 10, replies OK</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 04 Circuit ===== -->
+            <section id="circuit" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="share-tech text-[10px] text-primary-container tracking-[0.3em] font-bold">SECTION 04</span>
+                    <div class="flex-1 h-px bg-yellow-400/20"></div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden">
+                    <div class="bg-surface-container-highest px-6 py-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">electrical_services</span>
+                        <span class="orbitron font-bold text-lg text-primary tracking-widest">CIRCUIT & WIRING</span>
+                    </div>
+                    <div class="p-8 space-y-8">
+
+                        <!-- GPIO Map -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">4.1</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">GPIO PIN ASSIGNMENT</h3>
+                            </div>
+                            <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                                <table class="doc-table">
+                                    <thead><tr><th>Joint</th><th>Servo Type</th><th>ESP32 GPIO Pin</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Servo 1 — Base</td><td>MG995</td><td>GPIO 13</td></tr>
+                                        <tr><td>Servo 2 — Shoulder</td><td>MG995</td><td>GPIO 12</td></tr>
+                                        <tr><td>Servo 3 — Elbow</td><td>MG995</td><td>GPIO 14</td></tr>
+                                        <tr><td>Servo 4 — Wrist Roll</td><td>MG90S</td><td>GPIO 27</td></tr>
+                                        <tr><td>Servo 5 — Wrist Pitch</td><td>MG90S</td><td>GPIO 26</td></tr>
+                                        <tr><td>Servo 6 — Gripper</td><td>MG90S</td><td>GPIO 25</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-yellow-400/10"></div>
+
+                        <!-- Power Wiring -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">4.2</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">POWER WIRING — CRITICAL</h3>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div class="info-box space-y-2">
+                                    <span class="share-tech text-[10px] text-tertiary-fixed font-bold tracking-widest">CORRECT WIRING</span>
+                                    <div class="space-y-1.5">
+                                        <div class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim mt-1.5 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant leading-loose">All 6 RED wires → 5V output of power supply</span></div>
+                                        <div class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim mt-1.5 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant leading-loose">All 6 BLACK/BROWN wires → GND of power supply</span></div>
+                                        <div class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim mt-1.5 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant leading-loose">ESP32 GND → same power supply GND (Common Ground)</span></div>
+                                        <div class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim mt-1.5 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant leading-loose">Power ESP32 separately via USB cable</span></div>
+                                    </div>
+                                </div>
+                                <div class="warn-box space-y-2">
+                                    <span class="share-tech text-[10px] text-error font-bold tracking-widest">NEVER DO THIS</span>
+                                    <div class="space-y-1.5">
+                                        <div class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-error mt-1.5 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant leading-loose">Never connect servo RED wire to ESP32 3.3V or 5V pins</span></div>
+                                        <div class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-error mt-1.5 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant leading-loose">Never connect servo signal wire directly to power</span></div>
+                                        <div class="flex gap-2"><span class="w-1.5 h-1.5 rounded-full bg-error mt-1.5 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant leading-loose">Never skip Common Ground — servos will behave randomly</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-yellow-400/10"></div>
+
+                        <!-- Capacitors -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">4.3</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">CAPACITORS FOR STABILITY — RECOMMENDED</h3>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">When a servo starts moving it suddenly draws a large current. This can cause voltage dips on the power rail, making other servos twitch. Capacitors act like a small local battery — storing charge and releasing it instantly to smooth out these spikes.</p>
+                            <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                                <table class="doc-table">
+                                    <thead><tr><th>Capacitor</th><th>Placement</th><th>Purpose</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>1000 µF 10V electrolytic</td><td>Across 5V and GND rail (one large one)</td><td>Absorbs large sudden spikes</td></tr>
+                                        <tr><td>100 µF 10V electrolytic</td><td>Near each MG995 (3 total)</td><td>Smooths individual servo spikes</td></tr>
+                                        <tr><td>10 µF</td><td>Near ESP32 VIN and GND</td><td>Stabilizes ESP32 power</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 05 Software ===== -->
+            <section id="software" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="share-tech text-[10px] text-primary-container tracking-[0.3em] font-bold">SECTION 05</span>
+                    <div class="flex-1 h-px bg-yellow-400/20"></div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden">
+                    <div class="bg-surface-container-highest px-6 py-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">code</span>
+                        <span class="orbitron font-bold text-lg text-primary tracking-widest">SOFTWARE EXPLANATION</span>
+                    </div>
+                    <div class="p-8 space-y-8">
+
+                        <!-- Libraries -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">5.1</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">LIBRARIES USED</h3>
+                            </div>
+                            <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                                <table class="doc-table">
+                                    <thead><tr><th>Library</th><th>What It Does</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><span class="inline-code">WiFi.h</span></td><td>Allows ESP32 to connect to a WiFi network using SSID and password</td></tr>
+                                        <tr><td><span class="inline-code">WebServer.h</span></td><td>Allows ESP32 to act as a web server — receive browser requests and respond</td></tr>
+                                        <tr><td><span class="inline-code">ESP32Servo.h</span></td><td>Allows ESP32 to control servo motors by generating correct PWM signals</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-yellow-400/10"></div>
+
+                        <!-- Smooth Movement -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">5.3</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">SMOOTH MOVEMENT ALGORITHM</h3>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">When you move a slider from 20° to 150°, the servo does not jump directly. The algorithm moves step by step:</p>
+                            <div class="space-y-2">
+                                <div class="flex items-start gap-3"><div class="step-num">01</div><p class="share-tech text-[11px] text-on-surface-variant pt-1">Read current angle — say 20°.</p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">02</div><p class="share-tech text-[11px] text-on-surface-variant pt-1">Read target angle — 150°.</p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">03</div><p class="share-tech text-[11px] text-on-surface-variant pt-1">Calculate step size from speed slider — if speed is 5, step size is 5°.</p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">04</div><p class="share-tech text-[11px] text-on-surface-variant pt-1">Move to 25°, wait 15ms → move to 30°, wait 15ms → continue until 150°.</p></div>
+                            </div>
+                            <div class="info-box">
+                                <p class="share-tech text-[11px] text-tertiary-fixed leading-loose">This protects servo gears from mechanical shock, gives the arm a natural professional movement, and prevents large current spikes from sudden motor starts.</p>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-yellow-400/10"></div>
+
+                        <!-- Input Validation -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">5.4</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">INPUT VALIDATION — SAFETY FIRST</h3>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">What if someone sends an angle of 999° to the server? The code uses a <span class="inline-code">constrain</span> function that automatically clamps any value to the safe range of 0–180. Even if someone sends 999, the servo only goes to 180 maximum. This protects servos from exceeding their physical limits and grinding gears.</p>
+                        </div>
+
+                        <div class="h-px bg-yellow-400/10"></div>
+
+                        <!-- Speed Control -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="px-2 py-0.5 bg-primary-container text-on-primary-container share-tech text-[10px] font-bold rounded">5.6</div>
+                                <h3 class="orbitron font-bold text-base text-primary tracking-wider">SPEED CONTROL</h3>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">The speed slider sends a value from 1 to 20 to the ESP32. This becomes the step size in the smooth movement algorithm. At speed 1 the servo moves 1° per step — very slow and precise. At speed 20 it moves 20° per step — fast but less smooth.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 06 Control Panel ===== -->
+            <section id="control-panel" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="share-tech text-[10px] text-primary-container tracking-[0.3em] font-bold">SECTION 06</span>
+                    <div class="flex-1 h-px bg-yellow-400/20"></div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden">
+                    <div class="bg-surface-container-highest px-6 py-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">dashboard</span>
+                        <span class="orbitron font-bold text-lg text-primary tracking-widest">WEB CONTROL PANEL</span>
+                    </div>
+                    <div class="p-8 space-y-6">
+                        <p class="share-tech text-[11px] text-neutral-400 leading-loose">The control panel is the website you see when connecting to the robot arm. It uses an industrial construction-site yellow and black theme to match the mechanical nature of the arm.</p>
+
+                        <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                            <table class="doc-table">
+                                <thead><tr><th>Slider</th><th>Joint</th><th>Servo</th><th>Range & Function</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Slider 1</td><td>Base</td><td>MG995</td><td>0°–180° — rotates entire arm left/right</td></tr>
+                                    <tr><td>Slider 2</td><td>Shoulder</td><td>MG995</td><td>0°–180° — raises/lowers upper arm</td></tr>
+                                    <tr><td>Slider 3</td><td>Elbow</td><td>MG995</td><td>0°–180° — bends forearm forward/backward</td></tr>
+                                    <tr><td>Slider 4</td><td>Wrist Roll</td><td>MG90S</td><td>0°–180° — rolls wrist left/right</td></tr>
+                                    <tr><td>Slider 5</td><td>Wrist Pitch</td><td>MG90S</td><td>0°–180° — tilts wrist up/down</td></tr>
+                                    <tr><td>Slider 6</td><td>Gripper</td><td>MG90S</td><td>0°–180° — opens/closes the gripper</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="glass-panel rounded-xl p-5 space-y-2 border border-primary-container/40">
+                                <span class="orbitron font-bold text-sm text-primary-container tracking-wider">CENTER ALL</span>
+                                <p class="share-tech text-[11px] text-neutral-400 leading-loose">Sets all 6 sliders to 90° simultaneously, returning the arm to a neutral center position.</p>
+                            </div>
+                            <div class="glass-panel rounded-xl p-5 space-y-2 border border-error/40">
+                                <span class="orbitron font-bold text-sm text-error tracking-wider">RESET</span>
+                                <p class="share-tech text-[11px] text-neutral-400 leading-loose">Returns all joints and speed to default safe position (same as Center All, also resets speed to 50%).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 07 ngrok ===== -->
+            <section id="ngrok" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="share-tech text-[10px] text-primary-container tracking-[0.3em] font-bold">SECTION 07</span>
+                    <div class="flex-1 h-px bg-yellow-400/20"></div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden">
+                    <div class="bg-surface-container-highest px-6 py-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">public</span>
+                        <span class="orbitron font-bold text-lg text-primary tracking-widest">WORLDWIDE ACCESS VIA NGROK</span>
+                    </div>
+                    <div class="p-8 space-y-6">
+                        <p class="share-tech text-[11px] text-neutral-400 leading-loose">The ESP32 gets a local IP address — only reachable inside your home or college network. ngrok creates a tunnel (a secret passage) between the public internet and your local ESP32, giving anyone in the world a public link to control the arm.</p>
+
+                        <div class="space-y-3">
+                            <div class="share-tech text-[10px] text-primary-container tracking-[0.2em] font-bold">SETUP STEPS</div>
+                            <div class="space-y-2">
+                                <div class="flex items-start gap-3"><div class="step-num">01</div><p class="share-tech text-[11px] text-on-surface-variant pt-1">Go to <span class="inline-code">ngrok.com</span> and create a free account.</p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">02</div><p class="share-tech text-[11px] text-on-surface-variant pt-1">Download ngrok for your OS (Windows / Linux / Mac).</p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">03</div><p class="share-tech text-[11px] text-on-surface-variant pt-1">Run: <span class="inline-code">ngrok config add-authtoken YOUR_TOKEN</span></p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">04</div><p class="share-tech text-[11px] text-on-surface-variant pt-1">Flash the ESP32 code, open Serial Monitor at 115200 baud — note the IP address.</p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">05</div><p class="share-tech text-[11px] text-on-surface-variant pt-1">Run: <span class="inline-code">ngrok http 192.168.1.105:80</span> (replace with your ESP32 IP).</p></div>
+                                <div class="flex items-start gap-3"><div class="step-num">06</div><p class="share-tech text-[11px] text-on-surface-variant pt-1">ngrok shows a public link like <span class="inline-code">https://abc123.ngrok-free.app</span> — share it with anyone.</p></div>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                            <table class="doc-table">
+                                <thead><tr><th>Feature</th><th>Free Plan</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Number of tunnels</td><td>1 at a time</td></tr>
+                                    <tr><td>Link duration</td><td>Changes every time ngrok restarts</td></tr>
+                                    <tr><td>Password protection</td><td>Not available on free plan</td></tr>
+                                    <tr><td>Speed</td><td>Depends on internet connection</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="warn-box">
+                            <p class="share-tech text-[11px] text-error leading-loose">Since the ngrok link is public, anyone with the link can control the arm. The code includes HTTP Basic Authentication — when enabled, a username/password popup appears before granting access.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 08 Power ===== -->
+            <section id="power" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="share-tech text-[10px] text-primary-container tracking-[0.3em] font-bold">SECTION 08</span>
+                    <div class="flex-1 h-px bg-yellow-400/20"></div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden">
+                    <div class="bg-surface-container-highest px-6 py-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">bolt</span>
+                        <span class="orbitron font-bold text-lg text-primary tracking-widest">POWER SUPPLY GUIDE</span>
+                    </div>
+                    <div class="p-8 space-y-6">
+
+                        <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                            <table class="doc-table">
+                                <thead><tr><th>Component</th><th>Voltage Needed</th><th>Current Needed</th></tr></thead>
+                                <tbody>
+                                    <tr><td>3 × MG995 (idle)</td><td>5V</td><td>~1.0A total</td></tr>
+                                    <tr><td>3 × MG995 (peak load)</td><td>5V</td><td>Up to 7.5A total</td></tr>
+                                    <tr><td>3 × MG90S (idle)</td><td>5V</td><td>~0.45A total</td></tr>
+                                    <tr><td>3 × MG90S (peak load)</td><td>5V</td><td>Up to 2.1A total</td></tr>
+                                    <tr><td>ESP32</td><td>5V (USB) or 3.3V</td><td>~250mA</td></tr>
+                                    <tr><td><strong>Total recommended</strong></td><td>5V</td><td><strong>At least 10A for full operation</strong></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                            <table class="doc-table">
+                                <thead><tr><th>Power Source</th><th>Works?</th><th>Suitable For</th></tr></thead>
+                                <tbody>
+                                    <tr><td>5V 10A SMPS</td><td><span class="text-tertiary-fixed-dim font-bold">Yes — Best</span></td><td>Full 6-servo robot arm operation</td></tr>
+                                    <tr><td>5V 4.5A phone charger</td><td><span class="text-tertiary-fixed-dim">Yes — Good</span></td><td>Normal operation, may trip at full stall</td></tr>
+                                    <tr><td>Two 5V 1A chargers (split)</td><td><span class="text-yellow-400">Partial</span></td><td>Code testing with light loads only</td></tr>
+                                    <tr><td>12V 1A adapter (direct)</td><td><span class="text-error font-bold">No — Burns servos</span></td><td>Never use</td></tr>
+                                    <tr><td>12V + LM2596 buck converter</td><td><span class="text-tertiary-fixed-dim">Yes — if rated 5A+</span></td><td>Works but adds complexity</td></tr>
+                                    <tr><td>ESP32 3.3V pin</td><td><span class="text-error font-bold">No — Damages ESP32</span></td><td>Never use for servo power</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="info-box">
+                            <p class="share-tech text-[11px] text-tertiary-fixed leading-loose">Recommendation: Buy a 5V 10A SMPS power supply (≈₹350–400 on Amazon India). Search "5V 10A SMPS power supply". This single purchase permanently solves all power-related issues.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 09 Team ===== -->
+            <section id="team" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="share-tech text-[10px] text-primary-container tracking-[0.3em] font-bold">SECTION 09</span>
+                    <div class="flex-1 h-px bg-yellow-400/20"></div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden">
+                    <div class="bg-surface-container-highest px-6 py-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">groups</span>
+                        <span class="orbitron font-bold text-lg text-primary tracking-widest">TEAM CONTRIBUTIONS</span>
+                    </div>
+                    <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <div class="glass-panel rounded-xl p-5 space-y-3 border-l-4 border-l-primary-container">
+                            <div>
+                                <div class="orbitron font-bold text-sm text-primary-container tracking-wider">BILTU SAMANTA</div>
+                                <div class="share-tech text-[10px] text-neutral-500 mt-0.5">Hardware + Software</div>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">Assembled all 6 servo motors into the arm frame, connected wiring, set up the power rail. Wrote the ESP32 code, set up WebServer routing, and ensured browser commands correctly drive the physical servos. Served as the bridge between the mechanical and digital world.</p>
+                        </div>
+
+                        <div class="glass-panel rounded-xl p-5 space-y-3 border-l-4 border-l-primary-container">
+                            <div>
+                                <div class="orbitron font-bold text-sm text-primary-container tracking-wider">RENESAAN DAS</div>
+                                <div class="share-tech text-[10px] text-neutral-500 mt-0.5">Hardware + UI</div>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">Designed the circuit schematic, decided GPIO pin assignments, handled power supply wiring layout. Created the control panel webpage — yellow and black industrial theme, 6 servo sliders, speed control, navigation bar — fully responsive for mobile, tablet, and desktop.</p>
+                        </div>
+
+                        <div class="glass-panel rounded-xl p-5 space-y-3 border-l-4 border-l-primary-container">
+                            <div>
+                                <div class="orbitron font-bold text-sm text-primary-container tracking-wider">PRATYASHA DAS</div>
+                                <div class="share-tech text-[10px] text-neutral-500 mt-0.5">Software</div>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">Wrote WiFi connection code, implemented WebServer with HTTP routing, developed the smooth movement algorithm, implemented input validation using constrain, integrated speed control, and stored the entire HTML webpage inside ESP32 flash using C++ raw string literals.</p>
+                        </div>
+
+                        <div class="glass-panel rounded-xl p-5 space-y-3 border-l-4 border-l-primary-container">
+                            <div>
+                                <div class="orbitron font-bold text-sm text-primary-container tracking-wider">ARPAN ADHIKARI</div>
+                                <div class="share-tech text-[10px] text-neutral-500 mt-0.5">Algorithm</div>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">Designed motion control algorithms — step-based smooth movement, variable speed control, safety constraints, speed-to-step-size mapping. Planned the future inverse kinematics upgrade and analyzed mathematical workspace boundaries of the arm.</p>
+                        </div>
+
+                        <div class="glass-panel rounded-xl p-5 space-y-3 border-l-4 border-l-primary-container md:col-span-2">
+                            <div>
+                                <div class="orbitron font-bold text-sm text-primary-container tracking-wider">ARITH SARKAR</div>
+                                <div class="share-tech text-[10px] text-neutral-500 mt-0.5">Integration Lead</div>
+                            </div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">Led integration testing — hardware-software connection, servo calibration, WebServer testing, ngrok validation, full load stress testing. Identified and resolved the common ground issue causing cross-talk between servos. Developed demo contingency plans and created the testing checklist ensuring system reliability.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 10 Future ===== -->
+            <section id="future" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="share-tech text-[10px] text-primary-container tracking-[0.3em] font-bold">SECTION 10</span>
+                    <div class="flex-1 h-px bg-yellow-400/20"></div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden">
+                    <div class="bg-surface-container-highest px-6 py-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">rocket_launch</span>
+                        <span class="orbitron font-bold text-lg text-primary tracking-widest">FUTURE IMPROVEMENTS</span>
+                    </div>
+                    <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <div class="glass-panel rounded-xl p-5 space-y-2 border border-yellow-400/10 hover:border-yellow-400/30 transition-colors">
+                            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-lg">waving_hand</span><span class="orbitron font-bold text-sm text-primary tracking-wider">GESTURE CONTROL</span></div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">MPU6050 sensor on a glove — the arm mirrors your hand movements in real time. Move your hand up, the arm moves up. Zero learning curve.</p>
+                        </div>
+
+                        <div class="glass-panel rounded-xl p-5 space-y-2 border border-yellow-400/10 hover:border-yellow-400/30 transition-colors">
+                            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-lg">videocam</span><span class="orbitron font-bold text-sm text-primary tracking-wider">CAMERA + AI VISION</span></div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">Camera module + computer vision — arm sees its environment, identifies objects, calculates position, and picks them up autonomously without human input.</p>
+                        </div>
+
+                        <div class="glass-panel rounded-xl p-5 space-y-2 border border-yellow-400/10 hover:border-yellow-400/30 transition-colors">
+                            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-lg">calculate</span><span class="orbitron font-bold text-sm text-primary tracking-wider">INVERSE KINEMATICS</span></div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">User specifies where the gripper should go — "10cm forward, 5cm up" — and software automatically calculates all 6 joint angles. How professional arms work.</p>
+                        </div>
+
+                        <div class="glass-panel rounded-xl p-5 space-y-2 border border-yellow-400/10 hover:border-yellow-400/30 transition-colors">
+                            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-lg">play_circle</span><span class="orbitron font-bold text-sm text-primary tracking-wider">POSITION MEMORY & PLAYBACK</span></div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">Record a sequence of arm positions and play them back automatically. Perfect for repetitive tasks — pick up a bottle, place it — then press play to repeat exactly every time.</p>
+                        </div>
+
+                        <div class="glass-panel rounded-xl p-5 space-y-2 border border-yellow-400/10 hover:border-yellow-400/30 transition-colors">
+                            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-lg">sync_alt</span><span class="orbitron font-bold text-sm text-primary tracking-wider">WEBSOCKET LATENCY</span></div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">Replace HTTP requests with WebSocket — one persistent connection reducing command latency from ~100ms to under 10ms. Control feels instant.</p>
+                        </div>
+
+                        <div class="glass-panel rounded-xl p-5 space-y-2 border border-yellow-400/10 hover:border-yellow-400/30 transition-colors">
+                            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-lg">smartphone</span><span class="orbitron font-bold text-sm text-primary tracking-wider">MOBILE APP</span></div>
+                            <p class="share-tech text-[11px] text-neutral-400 leading-loose">Native Android and iOS app with saved positions, programmable sequences, and augmented reality overlay showing joint angles in real time.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 11 Troubleshooting ===== -->
+            <section id="troubleshooting" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="share-tech text-[10px] text-primary-container tracking-[0.3em] font-bold">SECTION 11</span>
+                    <div class="flex-1 h-px bg-yellow-400/20"></div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden">
+                    <div class="bg-surface-container-highest px-6 py-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">build</span>
+                        <span class="orbitron font-bold text-lg text-primary tracking-widest">TROUBLESHOOTING GUIDE</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                            <table class="doc-table">
+                                <thead><tr><th>Problem</th><th>Most Likely Cause</th><th>Fix</th></tr></thead>
+                                <tbody>
+                                    <tr><td>All 3 MG995 move when only 1 commanded</td><td>Power supply current too low — voltage drops affect whole rail</td><td>Use 5V 10A SMPS. Add 1000µF capacitor across power rail.</td></tr>
+                                    <tr><td>Servos move very slowly or weakly</td><td>Insufficient current from power supply</td><td>Upgrade to higher current power supply</td></tr>
+                                    <tr><td>Servo moves in one direction only</td><td>Not enough voltage or current to complete full cycle</td><td>Check power supply is exactly 5V, check current rating</td></tr>
+                                    <tr><td>ESP32 keeps restarting</td><td>Servos drawing too much current affecting ESP32 power</td><td>Power ESP32 separately via USB, separate power rails</td></tr>
+                                    <tr><td>Cannot connect to WebServer</td><td>ESP32 not connected to WiFi or wrong IP address</td><td>Check Serial Monitor for correct IP, verify WiFi credentials in code</td></tr>
+                                    <tr><td>ngrok link not working</td><td>ngrok not running on PC, or PC went to sleep</td><td>Keep PC awake, check ngrok terminal is still running</td></tr>
+                                    <tr><td>Servo jittering randomly</td><td>Missing common ground connection</td><td>Connect ESP32 GND to power supply GND</td></tr>
+                                    <tr><td>Browser shows panel but sliders do nothing</td><td>Signal wires not connected or wrong GPIO pin</td><td>Verify orange/yellow wire from servo to correct GPIO pin</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 12 Glossary ===== -->
+            <section id="glossary" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="share-tech text-[10px] text-primary-container tracking-[0.3em] font-bold">SECTION 12</span>
+                    <div class="flex-1 h-px bg-yellow-400/20"></div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden">
+                    <div class="bg-surface-container-highest px-6 py-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">menu_book</span>
+                        <span class="orbitron font-bold text-lg text-primary tracking-widest">GLOSSARY</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                            <table class="doc-table">
+                                <thead><tr><th>Term</th><th>Simple Explanation</th></tr></thead>
+                                <tbody>
+                                    <tr><td>ESP32</td><td>A tiny chip smaller than a matchbox that runs programs and connects to WiFi — the brain of the robot</td></tr>
+                                    <tr><td>Servo Motor</td><td>A special motor that rotates to a specific angle and holds it — unlike normal motors that just spin</td></tr>
+                                    <tr><td>GPIO</td><td>The pins on ESP32 used to send/receive electrical signals — General Purpose Input Output</td></tr>
+                                    <tr><td>PWM</td><td>Pulse Width Modulation — sends angle commands to servos using rapid on-off electrical pulses</td></tr>
+                                    <tr><td>WebServer</td><td>A program that listens for browser requests and sends back web pages — runs inside the ESP32</td></tr>
+                                    <tr><td>WiFi</td><td>Wireless internet — the ESP32 connects to your router the same way your phone does</td></tr>
+                                    <tr><td>ngrok</td><td>A free tool that creates a public internet link pointing to your local ESP32 — enables worldwide access</td></tr>
+                                    <tr><td>GND</td><td>Ground — the negative reference point for all electrical connections in the circuit</td></tr>
+                                    <tr><td>6-DOF</td><td>6 Degrees of Freedom — the arm has 6 independent joints that can each move separately</td></tr>
+                                    <tr><td>MG995</td><td>High torque metal gear servo motor — the strong heavy-duty servo for base, shoulder, elbow joints</td></tr>
+                                    <tr><td>MG90S</td><td>Compact micro servo motor — the small lightweight servo for wrist and gripper joints</td></tr>
+                                    <tr><td>SMPS</td><td>Switched Mode Power Supply — converts mains AC electricity to stable DC efficiently</td></tr>
+                                    <tr><td>Torque</td><td>Rotational strength — how much force a servo applies while rotating. Measured in kg/cm</td></tr>
+                                    <tr><td>Ampere</td><td>Unit of electrical current — how much electricity is flowing. More amperes = more power</td></tr>
+                                    <tr><td>Capacitor</td><td>A small component that stores electrical charge and releases it quickly — smooths voltage spikes</td></tr>
+                                    <tr><td>Firmware</td><td>The program code stored permanently inside a microcontroller like the ESP32</td></tr>
+                                    <tr><td>HTTP</td><td>HyperText Transfer Protocol — the language browsers and servers use to communicate</td></tr>
+                                    <tr><td>IP Address</td><td>A unique address on a network — like a house address but for devices on WiFi</td></tr>
+                                    <tr><td>Inverse Kinematics</td><td>Mathematics that calculates all joint angles needed to reach a specific point in 3D space</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Reference -->
+            <section class="glass-panel rounded-xl overflow-hidden border border-primary-container/40">
+                <div class="bg-primary-container/10 px-6 py-3 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary-container">quick_reference_all</span>
+                    <span class="orbitron font-bold text-lg text-primary-container tracking-widest">QUICK REFERENCE CARD</span>
+                </div>
+                <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-3">
+                        <div class="share-tech text-[10px] text-primary-container tracking-[0.2em] font-bold">GPIO PIN MAP</div>
+                        <div class="overflow-x-auto rounded-lg border border-yellow-400/10">
+                            <table class="doc-table">
+                                <thead><tr><th>Joint</th><th>Servo</th><th>GPIO</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Base</td><td>MG995</td><td>GPIO 13</td></tr>
+                                    <tr><td>Shoulder</td><td>MG995</td><td>GPIO 12</td></tr>
+                                    <tr><td>Elbow</td><td>MG995</td><td>GPIO 14</td></tr>
+                                    <tr><td>Wrist Roll</td><td>MG90S</td><td>GPIO 27</td></tr>
+                                    <tr><td>Wrist Pitch</td><td>MG90S</td><td>GPIO 26</td></tr>
+                                    <tr><td>Gripper</td><td>MG90S</td><td>GPIO 25</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="share-tech text-[10px] text-primary-container tracking-[0.2em] font-bold">QUICK SETUP CHECKLIST</div>
+                        <div class="space-y-2">
+                            <div class="flex gap-3 items-center"><span class="w-4 h-4 rounded border border-primary-container/40 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Install ESP32Servo library in Arduino IDE</span></div>
+                            <div class="flex gap-3 items-center"><span class="w-4 h-4 rounded border border-primary-container/40 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Select board: ESP32 Dev Module</span></div>
+                            <div class="flex gap-3 items-center"><span class="w-4 h-4 rounded border border-primary-container/40 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Edit WiFi SSID and password in code</span></div>
+                            <div class="flex gap-3 items-center"><span class="w-4 h-4 rounded border border-primary-container/40 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Flash code to ESP32</span></div>
+                            <div class="flex gap-3 items-center"><span class="w-4 h-4 rounded border border-primary-container/40 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Open Serial Monitor at 115200 baud — note IP address</span></div>
+                            <div class="flex gap-3 items-center"><span class="w-4 h-4 rounded border border-primary-container/40 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Connect 5V power supply to servo rail</span></div>
+                            <div class="flex gap-3 items-center"><span class="w-4 h-4 rounded border border-primary-container/40 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Connect ESP32 GND to power supply GND (Common Ground)</span></div>
+                            <div class="flex gap-3 items-center"><span class="w-4 h-4 rounded border border-primary-container/40 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Power ESP32 via USB</span></div>
+                            <div class="flex gap-3 items-center"><span class="w-4 h-4 rounded border border-primary-container/40 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Open IP address in browser — control panel loads</span></div>
+                            <div class="flex gap-3 items-center"><span class="w-4 h-4 rounded border border-primary-container/40 shrink-0"></span><span class="share-tech text-[11px] text-on-surface-variant">Run ngrok for worldwide access: <span class="inline-code">ngrok http [ESP32-IP]:80</span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <footer class="bg-neutral-950 w-full py-8 border-t border-yellow-400/10 flex flex-col items-center gap-4 px-8">
+        <div class="text-yellow-400 opacity-50 text-xl font-black italic orbitron">PROMETHEUS</div>
+        <div class="font-['Share_Tech_Mono'] text-[10px] md:text-xs uppercase tracking-[0.25em] text-neutral-600 text-center leading-loose">
+            PROMETHEUS ARM ROBOT · ESP32 · 6-DOF · MG995 × 3 + MG90S × 3 · WIFI CONTROLLED
+        </div>
+        <p class="font-['Share_Tech_Mono'] text-[10px] text-yellow-400/40 mt-4">
+            © 2026 PROMETHEUS INDUSTRIAL KINETICS. ALL SYSTEMS OPERATIONAL.
+        </p>
+    </footer>
+
+    <script>
+        // ===== Sidebar Toggle =====
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const menuToggle = document.getElementById('menu-toggle');
+
+        function openSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            sidebar.classList.add('translate-x-0');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            overlay.classList.add('opacity-100', 'pointer-events-auto');
+        }
+        function closeSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            sidebar.classList.remove('translate-x-0');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            overlay.classList.remove('opacity-100', 'pointer-events-auto');
+        }
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.contains('-translate-x-full') ? openSidebar() : closeSidebar();
+        });
+
+        // ===== Active TOC on scroll =====
+        const sections = document.querySelectorAll('section[id]');
+        const tocLinks = document.querySelectorAll('.toc-link');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    tocLinks.forEach(link => link.classList.remove('active'));
+                    const active = document.querySelector(`.toc-link[href="#${entry.target.id}"]`);
+                    if (active) active.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+
+        sections.forEach(s => observer.observe(s));
+    </script>
+</body>
+</html>

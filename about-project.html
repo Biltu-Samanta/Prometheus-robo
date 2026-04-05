@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>About Project | Prometheus Arm Robot</title>
+    <meta name="description"
+        content="Prometheus Arm Robot — a 6-DOF WiFi-controlled robotic arm powered by ESP32, featuring real-time servo control and tactical-grade precision.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;700&family=Space+Grotesk:wght@300;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary": "#3a3000",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-fixed-dim": "#e9c400",
+                        "on-surface": "#e5e2e1",
+                        "primary-fixed": "#ffe170",
+                        "on-primary-fixed": "#221b00",
+                        "tertiary-container": "#34f885",
+                        "surface-variant": "#353534",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#131313",
+                        "outline": "#999077",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#261a00",
+                        "error": "#ffb4ab",
+                        "tertiary": "#dbffde",
+                        "on-tertiary-fixed": "#00210b",
+                        "primary-container": "#ffd600",
+                        "on-tertiary-container": "#006e35",
+                        "surface-bright": "#3a3939",
+                        "on-secondary-container": "#6a4e00",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "inverse-on-surface": "#313030",
+                        "secondary": "#ffdf9e",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "on-secondary": "#3f2e00",
+                        "on-background": "#e5e2e1",
+                        "primary": "#fff5dc",
+                        "outline-variant": "#4d4632",
+                        "on-tertiary-fixed-variant": "#005226",
+                        "on-surface-variant": "#d0c6ab",
+                        "secondary-fixed-dim": "#fabd00",
+                        "on-tertiary": "#003918",
+                        "surface-dim": "#131313",
+                        "surface-container": "#201f1f",
+                        "secondary-fixed": "#ffdf9e",
+                        "background": "#131313",
+                        "inverse-primary": "#705d00",
+                        "secondary-container": "#fabd00",
+                        "surface-tint": "#e9c400",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#62ff96",
+                        "tertiary-fixed-dim": "#00e475",
+                        "on-primary-container": "#705d00",
+                        "on-primary-fixed-variant": "#544600"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #131313;
+            background-image:
+                linear-gradient(45deg, rgba(255, 214, 0, 0.03) 25%, transparent 25%, transparent 50%, rgba(255, 214, 0, 0.03) 50%, rgba(255, 214, 0, 0.03) 75%, transparent 75%, transparent);
+            background-size: 60px 60px;
+        }
+
+        .glass-panel {
+            background: rgba(42, 42, 42, 0.55);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 214, 0, 0.1);
+        }
+
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .share-tech {
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        .animate-slide-up-delay-1 {
+            animation-delay: 0.1s;
+            opacity: 0;
+        }
+
+        .animate-slide-up-delay-2 {
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .animate-slide-up-delay-3 {
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        .animate-slide-up-delay-4 {
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body class="text-on-background min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-md shadow-[0_0_15px_rgba(255,214,0,0.15)] flex justify-between items-center px-6 py-4">
+        <div class="flex items-center gap-3">
+            <a href="INDEX.HTML"
+                class="text-xl font-black tracking-tighter text-yellow-400 italic orbitron hover:text-yellow-300 transition-colors">⚙
+                PROMETHEUS&nbsp;
+                PRESENT</a>
+        </div>
+        <div class="hidden md:flex gap-8">
+            <a class="font-['Share_Tech_Mono'] text-yellow-400 text-sm tracking-widest hover:text-yellow-300 transition-colors duration-300 border-b border-yellow-400"
+                href="about-project.html">ABOUT PROJECT</a>
+            <a class="font-['Share_Tech_Mono'] text-neutral-400 text-sm tracking-widest hover:text-yellow-300 transition-colors duration-300"
+                href="about-us.html">ABOUT US</a>
+            <a class="text-neutral-500 px-4 py-3 share-tech hover:bg-neutral-800/50 hover:text-yellow-200 flex items-center gap-3"
+                href="index.html"><span class="material-symbols-outlined">description</span> Documentation</a>
+            <a class="font-['Share_Tech_Mono'] text-neutral-400 text-sm tracking-widest hover:text-yellow-300 transition-colors duration-300"
+                href="help.html">HELP</a>
+        </div>
+        <button id="menu-toggle"
+            class="text-yellow-400 active:scale-95 duration-100 material-symbols-outlined md:hidden"
+            data-icon="menu">menu</button>
+    </header>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay"
+        class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-500"
+        onclick="closeSidebar()"></div>
+    <aside id="sidebar"
+        class="fixed inset-y-0 left-0 w-80 z-[60] border-r border-yellow-400/20 bg-neutral-900/90 backdrop-blur-xl -translate-x-full transition-transform duration-500 flex flex-col h-full p-6">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <div class="text-lg font-bold text-yellow-400 orbitron">System Menu</div>
+                <div class="text-xs text-neutral-500 font-['Share_Tech_Mono']">Prometheus v1.0.4</div>
+            </div>
+            <button class="text-yellow-400 hover:text-yellow-300 active:scale-95 duration-100 material-symbols-outlined"
+                onclick="closeSidebar()">close</button>
+        </div>
+        <nav class="flex flex-col gap-2">
+            <a class="bg-yellow-400/10 text-yellow-400 border-l-4 border-yellow-400 px-4 py-3 font-['Share_Tech_Mono'] flex items-center gap-3"
+                href="about-project.html">
+                <span class="material-symbols-outlined">info</span> About Project
+            </a>
+            <a class="text-neutral-500 px-4 py-3 font-['Share_Tech_Mono'] hover:bg-neutral-800/50 hover:text-yellow-200 flex items-center gap-3"
+                href="about-us.html">
+                <span class="material-symbols-outlined">groups</span> About Us
+            </a>
+            <a class="text-neutral-500 px-4 py-3 share-tech hover:bg-neutral-800/50 hover:text-yellow-200 flex items-center gap-3"
+                href="index.html"><span class="material-symbols-outlined">description</span> Documentation</a>
+            <a class="text-neutral-500 px-4 py-3 font-['Share_Tech_Mono'] hover:bg-neutral-800/50 hover:text-yellow-200 flex items-center gap-3"
+                href="help.html">
+                <span class="material-symbols-outlined">help</span> Help
+            </a>
+        </nav>
+        <div class="mt-auto pt-6 border-t border-yellow-400/10">
+            <a href="INDEX.HTML"
+                class="text-yellow-400/60 font-['Share_Tech_Mono'] text-xs tracking-widest hover:text-yellow-400 transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">home</span> BACK TO CONTROL
+            </a>
+        </div>
+    </aside>
+
+    <main class="pt-24 pb-20 px-6 max-w-7xl mx-auto space-y-10">
+        <!-- Page Header -->
+        <section
+            class="relative overflow-hidden p-8 lg:p-12 glass-panel rounded-xl border-l-4 border-l-primary-container animate-slide-up">
+            <div class="relative z-10 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/30">
+                        <span class="material-symbols-outlined text-primary-container text-sm">info</span>
+                        <span
+                            class="text-[10px] font-bold tracking-[0.2em] text-primary-container share-tech">PROJECT_INFO</span>
+                    </div>
+                </div>
+                <h1
+                    class="text-4xl md:text-6xl font-black orbitron tracking-tight bg-gradient-to-r from-primary-container to-white bg-clip-text text-transparent">
+                    ABOUT THE PROJECT
+                </h1>
+                <p class="text-sm md:text-base share-tech tracking-widest text-on-surface-variant max-w-3xl">
+                    PROMETHEUS ARM ROBOT is a precision-engineered, 6-degree-of-freedom robotic arm system designed for
+                    real-time WiFi-based control via an ESP32 microcontroller.
+                </p>
+            </div>
+        </section>
+
+        <!-- Project Overview -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 animate-slide-up animate-slide-up-delay-1">
+            <div class="glass-panel p-8 rounded-xl border-t-2 border-t-primary-container space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary-container text-2xl">rocket_launch</span>
+                    <h2 class="orbitron font-bold text-lg text-primary tracking-widest">MISSION</h2>
+                </div>
+                <p class="text-neutral-400 leading-relaxed text-sm">
+                    The Prometheus project aims to build a fully functional robotic arm capable of precise angular
+                    control across 6 independent joints. Built with affordable off-the-shelf components, the system
+                    demonstrates industrial-grade motion principles in a compact, accessible format.
+                </p>
+            </div>
+            <div class="glass-panel p-8 rounded-xl border-t-2 border-t-tertiary-fixed space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-tertiary-fixed text-2xl">precision_manufacturing</span>
+                    <h2 class="orbitron font-bold text-lg text-primary tracking-widest">APPROACH</h2>
+                </div>
+                <p class="text-neutral-400 leading-relaxed text-sm">
+                    Leveraging ESP32's dual-core architecture for concurrent servo management and WiFi communication,
+                    the robotic arm achieves smooth, real-time response to user commands. The web-based control
+                    interface provides an intuitive tactile experience for both beginners and advanced users.
+                </p>
+            </div>
+        </section>
+
+        <!-- Technical Specifications -->
+        <section class="glass-panel p-8 rounded-xl animate-slide-up animate-slide-up-delay-2">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="material-symbols-outlined text-primary-container text-2xl">memory</span>
+                <h2 class="orbitron font-bold text-xl text-primary tracking-widest">TECHNICAL SPECS</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-neutral-900/60 rounded-lg p-5 border border-yellow-400/10 space-y-2">
+                    <span
+                        class="share-tech text-[10px] text-yellow-400/60 tracking-widest uppercase">Microcontroller</span>
+                    <p class="orbitron font-bold text-primary-container text-lg">ESP32</p>
+                    <p class="share-tech text-neutral-500 text-xs">Dual-core, 240MHz, WiFi + BLE</p>
+                </div>
+                <div class="bg-neutral-900/60 rounded-lg p-5 border border-yellow-400/10 space-y-2">
+                    <span class="share-tech text-[10px] text-yellow-400/60 tracking-widest uppercase">Degrees of
+                        Freedom</span>
+                    <p class="orbitron font-bold text-primary-container text-lg">6-DOF</p>
+                    <p class="share-tech text-neutral-500 text-xs">Full articulated control</p>
+                </div>
+                <div class="bg-neutral-900/60 rounded-lg p-5 border border-yellow-400/10 space-y-2">
+                    <span class="share-tech text-[10px] text-yellow-400/60 tracking-widest uppercase">Heavy
+                        Servos</span>
+                    <p class="orbitron font-bold text-primary-container text-lg">MG995 × 3</p>
+                    <p class="share-tech text-neutral-500 text-xs">10kg·cm torque, metal gear</p>
+                </div>
+                <div class="bg-neutral-900/60 rounded-lg p-5 border border-yellow-400/10 space-y-2">
+                    <span class="share-tech text-[10px] text-yellow-400/60 tracking-widest uppercase">Light
+                        Servos</span>
+                    <p class="orbitron font-bold text-primary-container text-lg">MG90S × 3</p>
+                    <p class="share-tech text-neutral-500 text-xs">1.8kg·cm torque, micro size</p>
+                </div>
+                <div class="bg-neutral-900/60 rounded-lg p-5 border border-yellow-400/10 space-y-2">
+                    <span
+                        class="share-tech text-[10px] text-yellow-400/60 tracking-widest uppercase">Connectivity</span>
+                    <p class="orbitron font-bold text-primary-container text-lg">WiFi</p>
+                    <p class="share-tech text-neutral-500 text-xs">802.11 b/g/n, real-time WebSocket using ngrok</p>
+                </div>
+                <div class="bg-neutral-900/60 rounded-lg p-5 border border-yellow-400/10 space-y-2">
+                    <span class="share-tech text-[10px] text-yellow-400/60 tracking-widest uppercase">Control
+                        Interface</span>
+                    <p class="orbitron font-bold text-primary-container text-lg">WEB UI</p>
+                    <p class="share-tech text-neutral-500 text-xs">Browser-based, no app required</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Features -->
+        <section class="glass-panel p-8 rounded-xl animate-slide-up animate-slide-up-delay-3">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="material-symbols-outlined text-tertiary-fixed text-2xl">auto_awesome</span>
+                <h2 class="orbitron font-bold text-xl text-primary tracking-widest">KEY FEATURES</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div
+                    class="flex items-start gap-4 p-4 rounded-lg bg-neutral-900/40 border border-neutral-800/50 hover:border-yellow-400/20 transition-colors duration-300">
+                    <span class="material-symbols-outlined text-tertiary-fixed mt-0.5">wifi</span>
+                    <div>
+                        <h3 class="share-tech text-primary text-sm font-bold">WIRELESS CONTROL</h3>
+                        <p class="text-neutral-500 text-xs mt-1">Real-time WiFi-based control with minimal latency via
+                            responsive web interface</p>
+                    </div>
+                </div>
+                <div
+                    class="flex items-start gap-4 p-4 rounded-lg bg-neutral-900/40 border border-neutral-800/50 hover:border-yellow-400/20 transition-colors duration-300">
+                    <span class="material-symbols-outlined text-tertiary-fixed mt-0.5">speed</span>
+                    <div>
+                        <h3 class="share-tech text-primary text-sm font-bold">ADJUSTABLE SPEED</h3>
+                        <p class="text-neutral-500 text-xs mt-1">Variable speed control from slow precision to fast
+                            sweep across all joints</p>
+                    </div>
+                </div>
+                <div
+                    class="flex items-start gap-4 p-4 rounded-lg bg-neutral-900/40 border border-neutral-800/50 hover:border-yellow-400/20 transition-colors duration-300">
+                    <span class="material-symbols-outlined text-tertiary-fixed mt-0.5">360</span>
+                    <div>
+                        <h3 class="share-tech text-primary text-sm font-bold">180° RANGE</h3>
+                        <p class="text-neutral-500 text-xs mt-1">Full 0°–180° sweep on each joint for maximum workspace
+                            coverage</p>
+                    </div>
+                </div>
+                <div
+                    class="flex items-start gap-4 p-4 rounded-lg bg-neutral-900/40 border border-neutral-800/50 hover:border-yellow-400/20 transition-colors duration-300">
+                    <span class="material-symbols-outlined text-tertiary-fixed mt-0.5">terminal</span>
+                    <div>
+                        <h3 class="share-tech text-primary text-sm font-bold">LIVE TELEMETRY</h3>
+                        <p class="text-neutral-500 text-xs mt-1">Real-time system logs, temperature monitoring, and
+                            servo state feedback</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Back to Control -->
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-950 w-full py-8 border-t border-yellow-400/10 flex flex-col items-center gap-4 px-8">
+        <div class="text-yellow-400 opacity-50 text-xl font-black italic orbitron">PROMETHEUS</div>
+        <div
+            class="font-['Share_Tech_Mono'] text-[10px] md:text-xs uppercase tracking-[0.25em] text-neutral-600 text-center leading-loose">
+            PROMETHEUS ARM ROBOT · ESP32 · 6-DOF · MG995 × 3 + MG90S × 3 · WIFI CONTROLLED
+        </div>
+        <p class="font-['Share_Tech_Mono'] text-[10px] text-yellow-400/40 mt-4">
+            © 2026 PROMETHEUS INDUSTRIAL KINETICS. ALL SYSTEMS OPERATIONAL.
+        </p>
+    </footer>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const menuToggle = document.getElementById('menu-toggle');
+
+        function openSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            sidebar.classList.add('translate-x-0');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            overlay.classList.add('opacity-100', 'pointer-events-auto');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            sidebar.classList.remove('translate-x-0');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            overlay.classList.remove('opacity-100', 'pointer-events-auto');
+        }
+
+        menuToggle.addEventListener('click', () => {
+            if (sidebar.classList.contains('-translate-x-full')) {
+                openSidebar();
+            } else {
+                closeSidebar();
+            }
+        });
+    </script>
+</body>
+
+</html>
